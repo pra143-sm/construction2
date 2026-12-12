@@ -1,0 +1,333 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BuildTrack - Construction Management</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<aside class="sidebar">
+    <h2>🏗 BuildTrack</h2>
+    <p class="side-label">MAIN MENU</p>
+
+    <a href="#dashboard" onclick="showPage('dashboard')">Dashboard</a>
+    <a href="#projects" onclick="showPage('projects')">Projects</a>
+    <a href="#tasks" onclick="showPage('tasks')">Tasks</a>
+    <a href="#materials" onclick="showPage('materials')">Materials</a>
+    <a href="#team" onclick="showPage('team')">Employees</a>
+    <a href="#reports" onclick="showPage('reports')">Reports</a>
+    <a href="#settings" onclick="showPage('settings')">Settings</a>
+</aside>
+
+<main class="main-content">
+
+    <header class="topbar">
+        <div>
+            <h2>Dashboard</h2>
+            <p>Welcome back, Admin!</p>
+        </div>
+        <div class="admin">👤 Admin</div>
+    </header>
+
+    <!-- DASHBOARD PAGE -->
+    <section id="dashboard" class="page-section">
+        <h1>Construction Overview</h1>
+        <p class="subtitle">Manage your construction activities in one place.</p>
+
+        <div class="stats">
+            <div class="card">
+                <h3>Total Projects</h3>
+                <h1>12</h1>
+                <p>Active projects</p>
+            </div>
+            <div class="card">
+                <h3>Employees</h3>
+                <h1>64</h1>
+                <p>Registered members</p>
+            </div>
+            <div class="card">
+                <h3>Pending Tasks</h3>
+                <h1>08</h1>
+                <p>Tasks to complete</p>
+            </div>
+            <div class="card">
+                <h3>Materials</h3>
+                <h1>240</h1>
+                <p>Stock records</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROJECTS PAGE -->
+    <section id="projects" class="page-section" style="display:none;">
+        <div class="section-heading">
+            <h1>Project Management</h1>
+            <button onclick="addProject()">+ Add Project</button>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Project Name</th>
+                    <th>Location</th>
+                    <th>Manager</th>
+                    <th>Progress</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody id="projectTable">
+                <tr>
+                    <td>Skyline Residency</td>
+                    <td>Bengaluru</td>
+                    <td>Rahul</td>
+                    <td>75%</td>
+                    <td>On Track</td>
+                </tr>
+                <tr>
+                    <td>Metro Complex</td>
+                    <td>Hubballi</td>
+                    <td>Priya</td>
+                    <td>45%</td>
+                    <td>Delayed</td>
+                </tr>
+                <tr>
+                    <td>Greenfield Villas</td>
+                    <td>Dharwad</td>
+                    <td>Arjun</td>
+                    <td>90%</td>
+                    <td>On Track</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <!-- TASKS PAGE -->
+    <section id="tasks" class="page-section" style="display:none;">
+        <h1>Task Management</h1>
+        <p>Manage your construction tasks and deadlines.</p>
+
+        <div class="panel">
+            <h2>Upcoming Tasks</h2>
+
+            <input type="text" id="taskInput" placeholder="Enter new task">
+            <button onclick="addTask()">+ Add Task</button>
+
+            <ul id="taskList">
+                <li>Electrical work - Floor 3</li>
+                <li>Cement delivery approval</li>
+                <li>Safety inspection</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- MATERIALS PAGE -->
+    <section id="materials" class="page-section" style="display:none;">
+        <h1>Material Management</h1>
+        <p>Manage construction materials and stock.</p>
+
+        <div class="panel">
+            <h2>Material Inventory</h2>
+
+            <input type="text" id="materialInput" placeholder="Enter material name">
+            <button onclick="addMaterial()">+ Add Material</button>
+
+            <ul id="materialList">
+                <li>Cement - 240 Bags</li>
+                <li>Steel - 1250 Kg</li>
+                <li>Bricks - 3600 Units</li>
+            </ul>
+        </div>
+    </section>
+
+
+<!-- EMPLOYEES PAGE -->
+<section id="team" class="page-section" style="display:none;">
+
+    <h1>Employee Management</h1>
+    <p>Manage your construction team and employee details.</p>
+
+    <div class="panel">
+        <div class="section-heading">
+            <h2>Employee List</h2>
+            <button onclick="addEmployee()">+ Add Employee</button>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Employee Name</th>
+                    <th>Role</th>
+                    <th>Phone</th>
+                    <th>Project</th>
+                </tr>
+            </thead>
+
+            <tbody id="employeeTable">
+                <tr>
+                    <td>Rahul</td>
+                    <td>Site Manager</td>
+                    <td>9876543210</td>
+                    <td>Skyline Residency</td>
+                </tr>
+                <tr>
+                    <td>Priya</td>
+                    <td>Engineer</td>
+                    <td>9876543211</td>
+                    <td>Metro Complex</td>
+                </tr>
+                <tr>
+                    <td>Arjun</td>
+                    <td>Supervisor</td>
+                    <td>9876543212</td>
+                    <td>Greenfield Villas</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+</section>
+
+
+<!-- REPORTS PAGE -->
+<section id="reports" class="page-section" style="display:none;">
+
+    <h1>Reports & Analytics</h1>
+    <p class="subtitle">View your construction project performance.</p>
+
+    <div class="stats">
+
+        <div class="card">
+            <h3>Total Projects</h3>
+            <h1>12</h1>
+            <p>Registered projects</p>
+        </div>
+
+        <div class="card">
+            <h3>Completed Tasks</h3>
+            <h1>24</h1>
+            <p>Tasks completed</p>
+        </div>
+
+        <div class="card">
+            <h3>Pending Tasks</h3>
+            <h1>08</h1>
+            <p>Tasks remaining</p>
+        </div>
+
+        <div class="card">
+            <h3>Total Employees</h3>
+            <h1>64</h1>
+            <p>Registered employees</p>
+        </div>
+
+    </div>
+
+    <div class="panel">
+        <h2>Project Progress Report</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Project</th>
+                    <th>Location</th>
+                    <th>Progress</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr>
+                    <td>Skyline Residency</td>
+                    <td>Bengaluru</td>
+                    <td>75%</td>
+                    <td>On Track</td>
+                </tr>
+
+                <tr>
+                    <td>Metro Complex</td>
+                    <td>Hubballi</td>
+                    <td>45%</td>
+                    <td>Delayed</td>
+                </tr>
+
+                <tr>
+                    <td>Greenfield Villas</td>
+                    <td>Dharwad</td>
+                    <td>90%</td>
+                    <td>On Track</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <button onclick="window.print()">Download / Print Report</button>
+    </div>
+
+</section>
+
+<!-- SETTINGS PAGE -->
+<section id="settings" class="page-section" style="display:none;">
+
+    <h1>Settings</h1>
+    <p class="subtitle">Manage your account and application preferences.</p>
+
+    <div class="panel">
+        <h2>Profile Settings</h2>
+
+        <label>Admin Name</label>
+        <input type="text" id="adminName" value="Admin">
+
+        <label>Email Address</label>
+        <input type="email" id="adminEmail" placeholder="Enter email address">
+
+        <button onclick="saveSettings()">Save Profile</button>
+    </div>
+
+    <div class="panel">
+        <h2>Project Preferences</h2>
+
+        <label>Default Project Location</label>
+        <input type="text" id="projectLocation" placeholder="Enter location">
+
+        <label>Company Name</label>
+        <input type="text" id="companyName" placeholder="Enter company name">
+
+        <button onclick="saveSettings()">Save Preferences</button>
+    </div>
+
+    <div class="panel">
+        <h2>Notifications</h2>
+
+        <label>
+            <input type="checkbox" id="taskNotification" checked>
+            Task Notifications
+        </label>
+
+        <br><br>
+
+        <label>
+            <input type="checkbox" id="stockNotification" checked>
+            Material Stock Notifications
+        </label>
+
+        <br><br>
+
+        <button onclick="saveSettings()">Save Notifications</button>
+    </div>
+
+</section>
+
+
+
+    <footer>
+        © 2026 BuildTrack | Construction Management System
+    </footer>
+
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
