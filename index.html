@@ -1,390 +1,448 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>BuildTrack - Construction Management System</title>
+    <title>Construction Management System</title>
     <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
 <body>
 
-    <!-- HOME PAGE -->
-    <section id="homePage">
-        <nav class="home-navbar">
-            <h2>🏗 BuildTrack</h2>
+<div class="app">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">🏗️</div>
             <div>
-                <a href="#homePage">Home</a>
-                <a href="#services">Services</a>
-                <button onclick="openLogin()">Get Started</button>
-            </div>
-        </nav>
-
-        <div class="hero">
-            <div class="hero-content">
-                <span class="tagline">SMART CONSTRUCTION MANAGEMENT</span>
-                <h1>Build Better.<br><span>Manage Smarter.</span></h1>
-                <p>
-                    Manage construction projects, track progress,
-                    organize materials and coordinate your team
-                    — all in one place.
-                </p>
-                <button class="primary-btn" onclick="openLogin()">
-                    Get Started →
-                </button>
-            </div>
-
-            <div class="hero-image">
-                <img
-                    src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?w=1200"
-                    alt="Construction site">
+                <h2>Construction<span> MS</span></h2>
+                <small>Management System</small>
             </div>
         </div>
 
-        <section class="services" id="services">
-            <div class="section-title">
-                <span>WHAT WE OFFER</span>
-                <h2>Manage Every Part of Your Project</h2>
-                <p>Everything you need to keep construction work organized.</p>
+        <p class="menu-heading">MAIN MENU</p>
+
+        <nav>
+            <a href="#" class="nav-link active" onclick="showPage('dashboard',this)">
+                <span>▦</span> Dashboard
+            </a>
+            <a href="#" class="nav-link" onclick="showPage('company',this)">
+                <span>🏢</span> Company
+            </a>
+            <a href="#" class="nav-link" onclick="showPage('workers',this)">
+                <span>👷</span> Workers
+            </a>
+            <a href="#" class="nav-link" onclick="showPage('projects',this)">
+                <span>🏗️</span> Projects
+            </a>
+            <a href="#" class="nav-link" onclick="showPage('materials',this)">
+                <span>🧱</span> Materials
+            </a>
+            <a href="#" class="nav-link" onclick="showPage('suppliers',this)">
+            <span>🚚</span> Suppliers
+            </a>
+            <a href="#" class="nav-link" onclick="showPage('reports',this)">
+                <span>📊</span> Reports
+            </a>
+            <a href="#" class="nav-link" onclick="showPage('settings',this)">
+                <span>⚙️</span> Settings
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="help-card">
+                <span>💡</span>
+                <h3>Manage smarter!</h3>
+                <p>Keep your construction projects organized.</p>
+            </div>
+            <p class="copyright">© 2026 Construction Management System</p>
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <p class="top-subtitle">CONSTRUCTION WORKSPACE</p>
+                <h2 id="pageHeading">Dashboard Overview</h2>
+            </div>
+            <div class="top-right">
+                <span class="live-status">● System Active</span>
+                <div class="profile-icon">CM</div>
+            </div>
+        </header>
+
+        <!-- DASHBOARD -->
+        <section id="dashboard" class="page-section">
+
+            <div class="hero">
+                <div class="hero-content">
+                    <span class="hero-tag">BUILD • MANAGE • GROW</span>
+                    <h1>Building the future,<br>one project at a time.</h1>
+                    <p>Manage construction projects, workers, materials and company operations in one place.</p>
+                    <button onclick="showPage('projects',document.querySelectorAll('.nav-link')[3])">
+                        Explore Projects →
+                    </button>
+                </div>
             </div>
 
-            <div class="service-grid">
-                <div class="service-card">
-                    <img src="https://images.unsplash.com/photo-1503387762-592dee58c266?w=700"
-                         alt="Project planning">
-                    <div class="service-info">
-                        <h3>Project Management</h3>
-                        <p>Organize projects, locations, managers and progress.</p>
+            <div class="section-title">
+                <div>
+                    <h2>Overview</h2>
+                    <p>Here's what's happening in your workspace.</p>
+                </div>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Total Projects</span>
+                        <div class="stat-icon blue">🏗️</div>
                     </div>
+                    <h2 id="totalProjects">0</h2>
+                    <small>Registered projects</small>
                 </div>
 
-                <div class="service-card">
-                    <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=700"
-                         alt="Construction work">
-                    <div class="service-info">
-                        <h3>Task Tracking</h3>
-                        <p>Track daily activities and task completion.</p>
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Total Workers</span>
+                        <div class="stat-icon orange">👷</div>
                     </div>
+                    <h2 id="totalWorkers">0</h2>
+                    <small>Registered workers</small>
                 </div>
 
-                <div class="service-card">
-                    <img src="https://images.unsplash.com/photo-1531834685032-c34bf0d84c77?w=700"
-                         alt="Construction materials">
-                    <div class="service-info">
-                        <h3>Material Management</h3>
-                        <p>Maintain material names, quantities and stock.</p>
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Materials</span>
+                        <div class="stat-icon green">🧱</div>
                     </div>
+                    <h2 id="totalMaterials">0</h2>
+                    <small>Material categories</small>
                 </div>
 
-                <div class="service-card">
-                    <img src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?w=700"
-                         alt="Construction team">
-                    <div class="service-info">
-                        <h3>Employee Management</h3>
-                        <p>Keep employee and team details organized.</p>
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Reports</span>
+                        <div class="stat-icon purple">📊</div>
                     </div>
+                    <h2 id="totalReports">0</h2>
+                    <small>Generated reports</small>
+                </div>
+            </div>
+
+            <div class="section-title">
+                <div>
+                    <h2>Construction Highlights</h2>
+                    <p>A glimpse of modern construction and project development.</p>
+                </div>
+            </div>
+
+            
+<div class="image-grid">
+
+    <div class="image-card">
+        <img
+          src="https://images.pexels.com/photos/5335019/pexels-photo-5335019.jpeg"
+          alt="Building Construction"
+          onerror="this.style.display='none'">
+        <div class="image-caption">
+            <h3>Building Construction</h3>
+            <p>Quality construction and development</p>
+        </div>
+    </div>
+
+    <div class="image-card">
+        <img
+          src="https://images.pexels.com/photos/27863365/pexels-photo-27863365.jpeg"
+          alt="Modern Architecture"
+          onerror="this.style.display='none'">
+        <div class="image-caption">
+            <h3>Smart Planning</h3>
+            <p>Design and project planning</p>
+        </div>
+    </div>
+
+    <div class="image-card">
+        <img
+          src="https://images.pexels.com/photos/9712971/pexels-photo-9712971.jpeg"
+          alt="Construction Workers"
+          onerror="this.style.display='none'">
+        <div class="image-caption">
+            <h3>Workforce Management</h3>
+            <p>People behind every successful project</p>
+        </div>
+    </div>
+
+</div>
+
+            <div class="section-title">
+                <div>
+                    <h2>Recent Projects</h2>
+                    <p>Overview of registered construction projects.</p>
+                </div>
+                <button class="primary-btn" onclick="showPage('projects',document.querySelectorAll('.nav-link')[3])">View Projects →</button>
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Project ID</th>
+                            <th>Project Name</th>
+                            <th>Location</th>
+                            <th>Budget</th>
+                        </tr>
+                    </thead>
+                    <tbody id="dashboardProjects"></tbody>
+                </table>
+            </div>
+
+<!-- PROJECT PROGRESS SECTION -->
+
+<div class="section-title">
+    <div>
+        <h2>Project Progress</h2>
+        <p>Track the progress of ongoing construction projects.</p>
+    </div>
+</div>
+
+<div id="projectProgressList" class="progress-list"></div>
+
+<!-- PROJECT BUDGET ANALYTICS -->
+
+<div class="section-title">
+    <div>
+        <h2>Project Budget Overview</h2>
+        <p>Compare the allocated budget of your projects.</p>
+    </div>
+</div>
+
+<div id="projectBudgetChart" class="budget-chart"></div>
+
+
+        </section>
+
+        <!-- COMPANY -->
+        <section id="company" class="page-section hidden">
+            <div class="page-banner company-banner">
+                <h1>Company Management</h1>
+                <p>Manage company information and business details.</p>
+            </div>
+
+            <div class="content-card">
+                <div class="section-title">
+                    <div><h2>Company Details</h2><p>Company entity from your ER diagram.</p></div>
+                    <button class="primary-btn" onclick="addRecord('company')">+ Add Company</button>
+                </div>
+                <div id="companyList" class="company-grid"></div>
+            </div>
+        </section>
+
+        <!-- WORKERS -->
+        <section id="workers" class="page-section hidden">
+            <div class="page-banner worker-banner">
+                <h1>Worker Management</h1>
+                <p>Organize your workforce and manage employee information.</p>
+            </div>
+
+            <div class="content-card">
+                <div class="section-title">
+                    <div><h2>Worker Details</h2><p>Manage worker records.</p></div>
+                    <button class="primary-btn" onclick="addRecord('workers')">+ Add Worker</button>
+                </div>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr><th>Worker ID</th><th>Name</th><th>Role</th><th>Phone</th><th>Action</th></tr>
+                        </thead>
+                        <tbody id="workersTable"></tbody>
+                    </table>
                 </div>
             </div>
         </section>
 
-        <footer>
-            <h2>🏗 BuildTrack</h2>
-            <p>Smart solutions for modern construction management.</p>
-            <p>© 2026 BuildTrack. All Rights Reserved.</p>
-        </footer>
-    </section>
-
-
-    <!-- LOGIN PAGE -->
-    <section id="loginScreen" class="login-screen hidden">
-        <div class="login-image">
-            <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1000"
-                 alt="Modern building">
-            <div class="login-image-text">
-                <h1>Welcome to BuildTrack</h1>
-                <p>Your construction management journey starts here.</p>
+        <!-- PROJECTS -->
+        <section id="projects" class="page-section hidden">
+            <div class="page-banner project-banner">
+                <h1>Project Management</h1>
+                <p>Plan, organize and monitor construction projects.</p>
             </div>
+
+<!-- PROJECT SHOWCASE GALLERY -->
+
+<div class="project-gallery">
+
+    <div class="project-showcase">
+        <img
+        src="https://images.pexels.com/photos/323780/pexels-photo-323780.jpeg"
+        alt="Modern residential building">
+        <div class="showcase-caption">
+            <span>RESIDENTIAL</span>
+            <h3>Modern Building Projects</h3>
+            <p>Quality construction and development</p>
         </div>
-
-        <div class="login-form-area">
-            <button class="back-home" onclick="closeLogin()">← Back to Home</button>
-
-            <div class="login-box">
-                <h1>Admin Login</h1>
-                <p class="muted">Sign in to access your dashboard</p>
-
-                <label>Email Address</label>
-                <input type="email" id="loginEmail"
-                       placeholder="Enter your email">
-
-                <label>Password</label>
-                <input type="password" id="loginPassword"
-                       placeholder="Enter your password">
-
-                <button class="primary-btn full-btn" onclick="loginAdmin()">
-                    Login →
-                </button>
-
-                <p id="loginError" class="error-message"></p>
-                <p class="demo-login">
-                    Demo: admin@buildtrack.com / Admin123
-                </p>
-            </div>
-        </div>
-    </section>
-
-
-    <!-- MAIN APPLICATION -->
-    <div id="app" class="app-layout hidden">
-
-        <aside class="sidebar">
-            <h2 class="logo">🏗 BuildTrack</h2>
-            <p class="sidebar-label">MAIN MENU</p>
-
-            <button class="nav-link active" onclick="showPage('dashboard', this)">▦ Dashboard</button>
-            <button class="nav-link" onclick="showPage('projects', this)">🏢 Projects</button>
-            <button class="nav-link" onclick="showPage('tasks', this)">✓ Tasks</button>
-            <button class="nav-link" onclick="showPage('materials', this)">▤ Materials</button>
-            <button class="nav-link" onclick="showPage('employees', this)">♙ Employees</button>
-            <button class="nav-link" onclick="showPage('reports', this)">▥ Reports</button>
-            <button class="nav-link" onclick="showPage('settings', this)">⚙ Settings</button>
-
-            <div class="sidebar-bottom">
-                <button class="logout-btn" onclick="logout()">↪ Logout</button>
-            </div>
-        </aside>
-
-
-        <main class="main-content">
-
-            <!-- DASHBOARD -->
-            <section id="dashboard" class="page-section">
-                <div class="topbar">
-                    <div>
-                        <h1>Dashboard</h1>
-                        <p class="muted">Welcome back, Admin!</p>
-                    </div>
-                    <span class="admin-badge">👤 Administrator</span>
-                </div>
-
-                <div class="stats">
-                    <div class="stat-card">
-                        <span>🏢</span>
-                        <p>Total Projects</p>
-                        <h2 id="totalProjects">0</h2>
-                    </div>
-                    <div class="stat-card">
-                        <span>👷</span>
-                        <p>Total Employees</p>
-                        <h2 id="totalEmployees">0</h2>
-                    </div>
-                    <div class="stat-card">
-                        <span>✓</span>
-                        <p>Pending Tasks</p>
-                        <h2 id="pendingTasks">0</h2>
-                    </div>
-                    <div class="stat-card">
-                        <span>📦</span>
-                        <p>Total Materials</p>
-                        <h2 id="totalMaterials">0</h2>
-                    </div>
-                </div>
-
-                <div class="panel">
-                    <h2>Project Progress Overview</h2>
-                    <div id="projectProgressList"></div>
-                </div>
-
-                <div class="dashboard-banner">
-                    <img src="https://images.unsplash.com/photo-1508450859948-4e04fabaa4ea?w=1000"
-                         alt="Construction building">
-                    <div>
-                        <h2>Build Your Vision</h2>
-                        <p>Plan, manage and track your construction projects efficiently.</p>
-                    </div>
-                </div>
-            </section>
-
-
-            <!-- PROJECTS -->
-            <section id="projects" class="page-section hidden">
-                <div class="topbar">
-                    <div>
-                        <h1>Project Management</h1>
-                        <p class="muted">Manage all your construction projects.</p>
-                    </div>
-                    <button class="primary-btn" onclick="addProject()">+ Add Project</button>
-                </div>
-
-                <div class="panel table-panel">
-                    <div class="table-scroll">
-                        <table>
-                            <thead>
-                                <tr>
-                                    <th>Project Name</th>
-                                    <th>Location</th>
-                                    <th>Manager</th>
-                                    <th>Progress</th>
-                                    <th>Status</th>
-                                    <th>Actions</th>
-                                </tr>
-                            </thead>
-                            <tbody id="projectTable"></tbody>
-                        </table>
-                    </div>
-                </div>
-            </section>
-
-
-            <!-- TASKS -->
-            <section id="tasks" class="page-section hidden">
-                <div class="topbar">
-                    <div>
-                        <h1>Task Management</h1>
-                        <p class="muted">Assign and track project tasks.</p>
-                    </div>
-                    <button class="primary-btn" onclick="addTask()">+ Add Task</button>
-                </div>
-
-                <div class="panel table-panel">
-                    <div class="table-scroll">
-                        <table>
-                            <thead>
-                                <tr>
-                                    <th>Task Name</th>
-                                    <th>Assigned To</th>
-                                    <th>Due Date</th>
-                                    <th>Status</th>
-                                    <th>Actions</th>
-                                </tr>
-                            </thead>
-                            <tbody id="taskList"></tbody>
-                        </table>
-                    </div>
-                </div>
-            </section>
-
-
-            <!-- MATERIALS -->
-            <section id="materials" class="page-section hidden">
-                <div class="topbar">
-                    <div>
-                        <h1>Material Management</h1>
-                        <p class="muted">Monitor construction material stock.</p>
-                    </div>
-                    <button class="primary-btn" onclick="addMaterial()">+ Add Material</button>
-                </div>
-
-                <div class="panel table-panel">
-                    <div class="table-scroll">
-                        <table>
-                            <thead>
-                                <tr>
-                                    <th>Material Name</th>
-                                    <th>Quantity</th>
-                                    <th>Unit</th>
-                                    <th>Actions</th>
-                                </tr>
-                            </thead>
-                            <tbody id="materialList"></tbody>
-                        </table>
-                    </div>
-                </div>
-            </section>
-
-
-            <!-- EMPLOYEES -->
-            <section id="employees" class="page-section hidden">
-                <div class="topbar">
-                    <div>
-                        <h1>Employee Management</h1>
-                        <p class="muted">Manage your construction team.</p>
-                    </div>
-                    <button class="primary-btn" onclick="addEmployee()">+ Add Employee</button>
-                </div>
-
-                <div class="panel table-panel">
-                    <div class="table-scroll">
-                        <table>
-                            <thead>
-                                <tr>
-                                    <th>Employee Name</th>
-                                    <th>Role</th>
-                                    <th>Email</th>
-                                    <th>Actions</th>
-                                </tr>
-                            </thead>
-                            <tbody id="employeeTable"></tbody>
-                        </table>
-                    </div>
-                </div>
-            </section>
-
-
-            <!-- REPORTS -->
-            <section id="reports" class="page-section hidden">
-                <div class="topbar">
-                    <div>
-                        <h1>Reports</h1>
-                        <p class="muted">Summary of your construction activities.</p>
-                    </div>
-                </div>
-
-                <div class="stats">
-                    <div class="stat-card">
-                        <span>🏢</span>
-                        <p>Total Projects</p>
-                        <h2 id="reportProjects">0</h2>
-                    </div>
-                    <div class="stat-card">
-                        <span>✓</span>
-                        <p>Total Tasks</p>
-                        <h2 id="reportTasks">0</h2>
-                    </div>
-                    <div class="stat-card">
-                        <span>👷</span>
-                        <p>Employees</p>
-                        <h2 id="reportEmployees">0</h2>
-                    </div>
-                    <div class="stat-card">
-                        <span>📦</span>
-                        <p>Materials</p>
-                        <h2 id="reportMaterials">0</h2>
-                    </div>
-                </div>
-
-                <div class="panel">
-                    <h2>Project Progress</h2>
-                    <div id="reportProgress"></div>
-                </div>
-            </section>
-
-
-            <!-- SETTINGS -->
-            <section id="settings" class="page-section hidden">
-                <div class="topbar">
-                    <div>
-                        <h1>Settings</h1>
-                        <p class="muted">Manage your application settings.</p>
-                    </div>
-                </div>
-
-                <div class="panel settings-panel">
-                    <h2>Application Information</h2>
-                    <p><strong>Application:</strong> BuildTrack</p>
-                    <p><strong>System:</strong> Construction Management System</p>
-                    <p><strong>Version:</strong> 1.0</p>
-
-                    <hr>
-
-                    <h2>Reset Demo Data</h2>
-                    <p>This will restore the original sample records.</p>
-                    <button class="danger-btn" onclick="resetData()">Reset Data</button>
-                </div>
-            </section>
-
-        </main>
     </div>
 
-    <script src="script.js"></script>
+    <div class="project-showcase">
+        <img
+        src="https://images.pexels.com/photos/834892/pexels-photo-834892.jpeg"
+        alt="Modern commercial building">
+        <div class="showcase-caption">
+            <span>COMMERCIAL</span>
+            <h3>Commercial Development</h3>
+            <p>Smart infrastructure planning</p>
+        </div>
+    </div>
+
+    <div class="project-showcase">
+        <img
+        src="https://images.pexels.com/photos/2219024/pexels-photo-2219024.jpeg"
+        alt="Building construction">
+        <div class="showcase-caption">
+            <span>INFRASTRUCTURE</span>
+            <h3>Construction Development</h3>
+            <p>Building tomorrow's spaces</p>
+        </div>
+    </div>
+
+</div>
+
+            <div class="content-card">
+                <div class="section-title">
+                    <div><h2>All Projects</h2><p>Manage project details and budgets.</p></div>
+                    <button class="primary-btn" onclick="addRecord('projects')">+ Add Project</button>
+                </div>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr><th>Project ID</th><th>Project Name</th><th>Location</th><th>Budget (₹)</th><th>Action</th></tr>
+                        </thead>
+                        <tbody id="projectsTable"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- MATERIALS -->
+        <section id="materials" class="page-section hidden">
+            <div class="page-banner material-banner">
+                <h1>Material Management</h1>
+                <p>Track construction materials, quantities and costs.</p>
+            </div>
+
+            <div class="content-card">
+                <div class="section-title">
+                    <div><h2>Material Inventory</h2><p>Manage materials used in projects.</p></div>
+                    <button class="primary-btn" onclick="addRecord('materials')">+ Add Material</button>
+                </div>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr><th>Material ID</th><th>Material Name</th><th>Quantity</th><th>Cost (₹)</th><th>Action</th></tr>
+                        </thead>
+                        <tbody id="materialsTable"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+        <!-- SUPPLIERS PAGE -->
+ <!-- SUPPLIERS PAGE -->
+<section id="suppliers" class="page-section hidden">
+
+    <div class="page-banner">
+        <h1>🚚 Suppliers Management</h1>
+        <p>Manage construction material suppliers and their details.</p>
+    </div>
+
+    <div class="content-card">
+
+        <div class="section-title">
+            <div>
+                <h2>All Suppliers</h2>
+                <p>Manage your construction material suppliers.</p>
+            </div>
+
+            <button class="primary-btn" onclick="addRecord('suppliers')">
+                + Add Supplier
+            </button>
+        </div>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Supplier Name</th>
+                        <th>Contact Number</th>
+                        <th>Material Supplied</th>
+                        <th>Location</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody id="suppliersTable"></tbody>
+            </table>
+        </div>
+
+    </div>
+
+</section>
+        <!-- REPORTS -->
+        <section id="reports" class="page-section hidden">
+            <div class="page-banner report-banner">
+                <h1>Reports & Analytics</h1>
+                <p>View and maintain construction project reports.</p>
+            </div>
+
+            <div class="content-card">
+                <div class="section-title">
+                    <div><h2>Generated Reports</h2><p>Keep track of project documentation.</p></div>
+                    <button class="primary-btn" onclick="addRecord('reports')">+ Generate Report</button>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr><th>Report ID</th><th>Report Type</th><th>Date</th><th>Details</th><th>Action</th></tr>
+                        </thead>
+                        <tbody id="reportsTable"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- SETTINGS -->
+        <section id="settings" class="page-section hidden">
+            <div class="page-banner settings-banner">
+                <h1>Settings</h1>
+                <p>Manage your application preferences.</p>
+            </div>
+
+            <div class="content-card settings-card">
+                <h2>Application Information</h2>
+                <p><strong>Application:</strong> Construction Management System</p>
+                <p><strong>Version:</strong> 1.0</p>
+                <p><strong>Frontend:</strong> HTML, CSS, JavaScript</p>
+                <p><strong>Storage:</strong> Browser LocalStorage</p>
+                <p><strong>Database Design:</strong> Based on the provided ER Diagram</p>
+
+                <hr>
+                <h3>Data Management</h3>
+                <p>Download your current application data or reset the demo records.</p>
+                <button class="primary-btn" onclick="exportData()">Download Data</button>
+                <button class="danger-btn" onclick="resetData()">Reset Demo Data</button>
+            </div>
+        </section>
+
+        <footer>
+            <p>© 2026 Construction Management System | Built for smarter construction management.</p>
+        </footer>
+
+    </main>
+</div>
+
+<script src="script.js"></script>
 </body>
 </html>
